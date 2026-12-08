@@ -2,6 +2,13 @@
 
 #include <stddef.h>
 
+/*
+ * Find the first block that can fit the required blocks.
+ * @param bitmap bitmap struct
+ * @param blocks required blocks
+ * @param block_out pointer to store the first available block for the requested blocks
+ * @returns 0 on success, non-zero on failure
+ */
 int bitmap_find(struct bitmap* bitmap, size_t blocks, size_t *block_out) {
     if (!bitmap || !block_out) return -1;
 
