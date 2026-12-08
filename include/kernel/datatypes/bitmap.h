@@ -17,11 +17,6 @@ struct bitmap {
     size_t len;     // array items
 };
 
-struct bitmap_offset {
-    size_t idx;     // array index
-    size_t bits;    // bits offset from idx
-};
-
 /*
  * Mark some blocks as used in a bitmap.
  * @param bitmap bitmap struct
