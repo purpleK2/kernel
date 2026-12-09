@@ -30,7 +30,8 @@ sources = [
   'kernel/mm/kvmm.c',
   'kernel/elf/elf.c',
   'kernel/elf/loader.c',
-  'kernel/elf/syms.c'
+  'kernel/elf/syms.c',
+  'kernel/datatypes/stack.c'
 ]
 
 linker_script = join_paths(meson.current_source_dir(), 'arch'/target_arch/'linker.ld')
