@@ -102,7 +102,7 @@ void* kcalloc(size_t n, size_t s) {
 }
 
 void *krealloc(void *p, size_t new) {
-    if (!p) return NULL;
+    if (!p) return kmalloc(new);
     if (new == 0) {
         kfree(p);
         return NULL;
