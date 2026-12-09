@@ -1,4 +1,5 @@
 #include "datatypes/stack.h"
+#include "pkob.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>
@@ -155,6 +156,16 @@ void kmain(void) {
                 }
             }
         }
+    }
+
+    assert(pkob_init() == 0);
+
+    struct pkob_header obj = {
+        .type = OBT_DEV
+    };
+    uint64_t h = pkob_register(&obj);
+    if (h == PKOB_NULL) {
+        kprintf_warn("Couldn't register object!\n");
     }
 
     // We're done, just hang...
