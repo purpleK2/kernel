@@ -14,29 +14,31 @@
  * save "older" IDs in a stack.
  */
 static uint64_t pkobid_counter = PKOBID_START;  /* Fallback when stack is empty */
-static struct stack* pkobid_stack;              /* Stores "random" IDs */
+static struct stack pkobid_stack;              /* Stores "random" IDs */
 
 static struct pkob_header** objs = NULL;
 
 int pkob_init() {
-    pkobid_stack = kmalloc(sizeof(struct stack));
     uint64_t* bp = kmalloc(PKOBID_STACKSZ);
-    if (!pkobid_stack || !bp) {
+    if (!bp) {
         return -1;
     }
 
-    pkobid_stack->stack = (uintptr_t)bp;
-    pkobid_stack->s = PKOBID_STACKSZ;
-    pkobid_stack->pointer = 0;
+    pkobid_stack.stack = (uintptr_t)bp;
+    pkobid_stack.s = PKOBID_STACKSZ;
+    pkobid_stack.pointer = 0;
 
     return 0;
 }
 
 uint64_t pkob_register(struct pkob_header* obj) {
-    if (pkobid_stack->pointer == 0) {
+    // get a unique object ID
+    if (pkobid_stack.pointer == 0) {
+        // either from the counter...
         obj->id = pkobid_counter;
         objs = krealloc(objs, sizeof(struct pkob_header*) * pkobid_counter++);
-    } else if (stack_pop(pkobid_stack, &obj->id) != 0) {
+    } else if (stack_pop(&pkobid_stack, &obj->id) != 0) {
+        // ... or from the stack
         return PKOB_NULL;
     }
 
@@ -54,7 +56,7 @@ void pkob_destroy(uint64_t obid) {
 
     if (obid == pkobid_counter - 1) {
         pkobid_counter--;
-    } else if (stack_push(pkobid_stack, obj->id) != 0) {
+    } else if (stack_push(&pkobid_stack, obj->id) != 0) {
         return;
     }
 
