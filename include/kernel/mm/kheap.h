@@ -34,6 +34,15 @@ void* kcalloc(size_t n, size_t s);
 void *krealloc(void *p, size_t new);
 
 /*
+ * Reallocate a pointer such that it fits a number of items.
+ * @param p pointer
+ * @param n items
+ * @param s size of item
+ * @returns pointer to new region
+ */
+void *krecalloc(void *p, size_t n, size_t s);
+
+/*
  * Kernel free function.
  * @param p pointer to reclaim
  */

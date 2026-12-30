@@ -128,6 +128,14 @@ void *krealloc(void *p, size_t new) {
     return p;
 }
 
+void *krecalloc(void *p, size_t n, size_t s) {
+    if (n != 0 && s > SIZE_MAX / n) return NULL;
+
+    size_t total = n * s;
+    void *new = krealloc(p, total);
+    return new;
+}
+
 void kheap_init() {
     for (size_t i = 0; i < KHEAP_CACHES; i++) {
         struct heap_cache* cache = &g_kcaches[i];
