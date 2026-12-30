@@ -15,8 +15,14 @@ inc = include_directories('include/arch/common', 'include/arch'/target_arch, 'in
 summary('Build target', target_arch, section: 'Build information')
 
 # user controllable C flags.
-add_global_arguments('-pipe',
+# Check if this is a subproject (when used to build kernel modules)
+if (meson.is_subproject())
+  add_project_arguments('-pipe',
                      language : 'c')
+else
+  add_global_arguments('-pipe',
+                     language : 'c')
+endif
 
 limine_proto = dependency('limine-protocol', required: true)
 freestanding_hdrs = dependency('freestanding_hdrs', required: true)
