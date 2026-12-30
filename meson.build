@@ -28,5 +28,10 @@ limine_proto = dependency('limine-protocol', required: true)
 freestanding_hdrs = dependency('freestanding_hdrs', required: true)
 nanoprintf = dependency('nanoprintf', required: true)
 
+kincludes = declare_dependency(
+  include_directories: inc
+)
+meson.override_dependency('kincludes', kincludes)
+
 # build kernel executable.
 subdir('src')
