@@ -1,7 +1,8 @@
 project('limine-meson',
         'c',
         version: '0.1',
-        meson_version: '>= 1.1')
+        meson_version: '>= 1.1',
+        default_options: ['warning_level=2', 'debug=true', 'c_std=gnu11'])
 
 cc = meson.get_compiler('c')
 

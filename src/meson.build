@@ -1,7 +1,4 @@
 c_args = [
-  '-Wall',
-  '-Wextra',
-  '-std=gnu11',
   '-nostdinc',
   '-ffreestanding',
   '-fno-stack-protector',
