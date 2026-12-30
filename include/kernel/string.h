@@ -26,4 +26,18 @@ int strcmp(const char* s1, const char* s2);
  */
 int strncmp(const char* s1, const char* s2, size_t n);
 
+/*
+ * Clones a string that doesn't have a terminating character.
+ * @param s source string
+ * @param n string length
+ * @returns pointer to new string, NULL on error.
+ */
+char* strndup(const char* s, size_t n);
+/*
+ * Clones a string that has a terminating character.
+ * @param s source string
+ * @returns pointer to new string, NULL on error.
+ */
+char* strdup(const char* s);
+
 #endif

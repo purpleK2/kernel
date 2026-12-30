@@ -1,6 +1,9 @@
 #include <stddef.h>
 #include <string.h>
 
+#include <memory.h>
+#include <mm/kheap.h>
+
 size_t strlen(const char* str) {
     const char* e = str;
     while(*e) e++;
@@ -21,4 +24,17 @@ int strncmp(const char* s1, const char* s2, size_t n) {
     }
 
     return 0;
+}
+
+char* strndup(const char* s, size_t n) {
+    char* copy = kmalloc(n + 1);
+    if (!copy) return NULL;
+
+    memcpy(copy, s, n);
+    copy[n] = '\0';
+    return copy;
+}
+
+char* strdup(const char* s) {
+    return strndup(s, strlen(s));
 }
