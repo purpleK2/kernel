@@ -2,9 +2,10 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>
-#include <kprintf.h>
+#include <string.h>
 
 #include <limine.h>
+#include <kprintf.h>
 
 #include <cpu.h>
 #include <arch.h>
@@ -20,7 +21,6 @@
 
 #include <elf/elf.h>
 #include <elf/loader.h>
-#include <string.h>
 
 LIMINEREQ static volatile uint64_t limine_base_revision[] = LIMINE_BASE_REVISION(6);
 
@@ -139,7 +139,7 @@ void kmain(void) {
         struct limine_file** modules = module_request.response->modules;
         for (uint64_t m = 0; m < module_request.response->module_count; m++) {
             struct limine_file* mod = modules[m];
-            kprintf_trace("Loaded module %s cmdline=%s\n", mod->path, mod->string);
+            kprintf_trace("Module %s cmdline=%s\n", mod->path, mod->string);
 
             if (strcmp(mod->string, "elf_test") == 0) {
                 void* load;
