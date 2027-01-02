@@ -1,0 +1,7 @@
+[wrap-git]
+url = https://github.com/purpleK2/pkex.git
+revision = e5df2b4c2334db3d6336edacbc6d84e9715c536c
+depth = 1
+
+[provide]
+dependency_names = libpkex_dep

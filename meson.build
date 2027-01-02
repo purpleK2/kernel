@@ -28,6 +28,7 @@ endif
 limine_proto = dependency('limine-protocol', required: true)
 freestanding_hdrs = dependency('freestanding_hdrs', required: true)
 nanoprintf = dependency('nanoprintf', required: true)
+pkex = dependency('libpkex', required: true)
 
 kincludes = declare_dependency(
   include_directories: inc

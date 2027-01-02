@@ -1,4 +1,3 @@
-#include "pkob.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <stdbool.h>
@@ -6,6 +5,10 @@
 
 #include <limine.h>
 #include <kprintf.h>
+
+#include <pkob.h>
+#include <pkex.h>
+#include <pkexmgr.h>
 
 #include <cpu.h>
 #include <arch.h>
@@ -152,6 +155,12 @@ void kmain(void) {
                     void (*main)(void) = load + entry;
                     kprintf_trace("Loading ELF @ %#p\n", main);
                     main();
+                }
+            } else if (strcmp(mod->string, "pkex") == 0) {
+                if (pkex_load(mod->address, NULL) != PKX_EOK) {
+                    kprintf_error("Couldn't load %s!\n", mod->path);
+                } else {
+                    kprintf_ok("Module %s loaded\n", mod->path);
                 }
             }
         }

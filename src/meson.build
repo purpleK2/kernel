@@ -29,7 +29,8 @@ sources = [
   'kernel/elf/loader.c',
   'kernel/elf/syms.c',
   'kernel/datatypes/stack.c',
-  'kernel/pkob.c'
+  'kernel/pkob.c',
+  'kernel/pkexmgr.c'
 ]
 
 linker_script = join_paths(meson.current_source_dir(), 'arch'/target_arch/'linker.ld')
@@ -48,7 +49,7 @@ subdir('arch'/target_arch)
 if (target_arch == 'x86_64' )
   executable('kernel',
             sources,
-            dependencies: [limine_proto, freestanding_hdrs, nanoprintf],
+            dependencies: [limine_proto, freestanding_hdrs, nanoprintf, pkex],
             include_directories: inc,
             c_args: c_args,
             nasm_args: nasm_args,
@@ -57,7 +58,7 @@ if (target_arch == 'x86_64' )
 else
   executable('kernel',
             sources,
-            dependencies: [limine_proto, freestanding_hdrs, nanoprintf],
+            dependencies: [limine_proto, freestanding_hdrs, nanoprintf, pkex],
             include_directories: inc,
             c_args: c_args,
             link_args: linker_flags,
